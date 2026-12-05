@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  SymplySum の MSIX マニフェスト（仮版）。
-  Identity 3値は Partner Center でアプリ名を予約したあと、「製品 ID」画面の
-  値を転記して確定させること（SymplyDiff と同じ手順）。
-    Package/Identity/Name            : （予約後に転記）
-    Package/Identity/Publisher       : （予約後に転記）
-    Package/Properties/PublisherDisplayName : ITアーキテクト
-  DisplayName は予約した Store 名に合わせる（仮置き: SymplySum フォルダ容量表示）。
+  SymplySum の MSIX マニフェスト。
+  Identity 3値は Partner Center「製品 ID」画面の値を転記済み（2026-12-05、
+  名前予約「SymplySum」「SymplySum フォルダ容量表示」の完了後）。
+  DisplayName は予約名「SymplySum フォルダ容量表示」に一致させること。
   Version は提出のたびに上げる（初回は 1.0.0.0）。
 -->
 <Package
@@ -16,8 +13,8 @@
   IgnorableNamespaces="uap rescap">
 
   <Identity
-    Name="SymplySum"
-    Publisher="CN=SymplySum"
+    Name="6E1ED38B.SymplySum"
+    Publisher="CN=BE6D1A7C-6E42-4952-8049-841DE5CFE711"
     Version="1.0.0.0" />
 
   <Properties>
