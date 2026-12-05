@@ -1,35 +1,37 @@
 # SymplySum
 
-A folder size viewer for Windows: pick a drive, press START, and see which
-folders hold the bytes — as bar charts, not just numbers.
+フォルダ容量表示ツール（Windows 向け）。ドライブを選んで START を押すと、
+どのフォルダが容量を使っているかが、数字だけでなく棒グラフで見えます。
 
-Each folder shows its total size, its share of the whole, and its file count.
-The bar has two layers: the solid part is the logical size, and the pale part
-behind it is the **cluster gap** — space lost because every file occupies
-whole clusters. Many small files quietly waste more disk than you think.
+フォルダごとに合計サイズ、全体に占める割合、ファイル数を表示します。棒は
+2層構造で、濃い部分が論理サイズ、その背後の淡い部分が**クラスタギャップ**
+——ファイルがクラスタ単位でディスクを占有するために生じるムダな領域です。
+小さなファイルが多いフォルダでは、思った以上にディスクを浪費しています。
 
-SymplySum is a clean-room revival of the FileSum concept:
+SymplySum は、FileSum の考え方をクリーンルームで復活させたものです。
 
-- Async scanning that stays responsive on trees with tens of thousands of folders
-- Cluster-aware sizes and cluster-gap display
-- Optional NTFS compression awareness
-- No ads, no upsells
+- 数万フォルダのツリーでも固まらない非同期走査
+- クラスタを考慮したサイズ表示とクラスタギャップの可視化
+- NTFS 圧縮を考慮した表示（オプション）
+- 広告なし、押し売りなし
 
-Part of the **Symply** series by Arch-notes:
+Arch-notes の **Symply** シリーズのひとつです。
 
-- **SymplyDiff** — text diff tool (DF.exe revival)
-- **SymplyCopy** — file copy tool (Fire File Copy revival)
-- **SymplySum** — folder size viewer (this repository)
+- **SymplyDiff** — テキスト差分ツール（DF.exe 復活）
+- **SymplyCopy** — ファイルコピーツール（Fire File Copy 復活）
+- **SymplySum** — フォルダ容量表示（このリポジトリ）
+- **SymplyStamp** — タイムスタンプ移植ツール
 
-## Status
+## 状態
 
-Phase 1: scanning engine and basic UI. See `docs/DESIGN.md` and `docs/PLAN.md`.
+実装完了。Microsoft Store への提出準備中です。
+設計メモは `docs/DESIGN.md`、計画は `docs/PLAN.md` を参照してください。
 
-## Tech
+## 技術
 
-- C# / .NET Framework 4.8 + WPF (runs on Windows 11 with no extra runtime)
-- No NuGet dependencies in shipped code
+- C# / .NET Framework 4.8 + WPF（Windows 10 / 11 で追加ランタイムなしで動作）
+- 出荷コードに NuGet 依存なし
 
-## License
+## ライセンス
 
-MIT. See `LICENSE`.
+MIT。`LICENSE` を参照してください。
