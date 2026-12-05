@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SymplySum.Core</RootNamespace>
+  </PropertyGroup>
+
+  <!-- NuGet 依存なし。配布コードは .NET Framework 4.8 標準のみで組む。 -->
+
+</Project>

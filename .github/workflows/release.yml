@@ -1,0 +1,76 @@
+name: release
+
+# タグ（v*）を push すると、.NET Framework 4.8 版を ZIP にして GitHub Release を作る。
+# 配布方針: 本線は Microsoft Store（SymplyDiff と同じ経路。提出準備中）。
+# GitHub Releases のフォルダ版 ZIP は併行配布として継続する。
+# 中身は SymplySum.exe + SymplySum.Core.dll + LICENSE のみ。
+# ランタイムは Windows 標準搭載の .NET Framework 4.8 を使うため同梱しない。
+# SAC（スマート アプリ コントロール）: SAC がオンの環境では署名のない ZIP 版は
+# 起動がブロックされ得る（SymplyDiff で実機確認済み）。リリースノートには
+# その旨を明記する。Store 版が公開されたら誘導を追記する。
+# 注意: リリースはこのワークフローが作る。手動で gh release create すると
+# タグ push の実行と競合して "a release with the same tag name already exists"
+# で落ちる（SymplyDiff v1.1.0 で実例）。
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build (Release, net48)
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          dotnet build src/SymplySum/SymplySum.csproj -c Release `
+            -p:DebugType=None -p:DebugSymbols=false -p:Version=$version `
+            -o publish-folder
+      - name: Package as ZIP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/SymplySum | Out-Null
+          Copy-Item publish-folder/SymplySum.exe dist/SymplySum/
+          Copy-Item publish-folder/SymplySum.Core.dll dist/SymplySum/
+          Copy-Item LICENSE dist/SymplySum/LICENSE
+          Compress-Archive -Path dist/SymplySum `
+            -DestinationPath "SymplySum-${{ github.ref_name }}-win-x64.zip"
+      - name: Create GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @'
+          フォルダごとの容量を棒グラフで表示する Windows 向けツールです。
+          往年の FileSum（土屋秀雄氏）のクリーンルーム復活版で、クラスタギャップ
+          （実占有と論理サイズの差＝ムダ領域）も棒の白抜きで見せます。
+
+          ## 入手方法
+          **ZIP 版（このリリース）**:
+          1. 下の Assets から `SymplySum-*-win-x64.zip` をダウンロード
+          2. 任意のフォルダに展開
+          3. `SymplySum.exe` を実行（インストール不要）
+
+          Microsoft Store 版は準備中です（公開後にここへリンクを追記します）。
+
+          動作環境: Windows 10 / 11（64 ビット）
+          ランタイムは Windows 標準搭載の .NET Framework 4.8 を使うため、追加のインストールは不要です。
+
+          ## 注意（ZIP 版）
+          - 初回起動時に SmartScreen の確認が出る場合は「詳細情報」→「実行」を選んでください
+          - スマート アプリ コントロール（SAC）がオンの環境では、ZIP 版は起動がブロックされる場合があります。その場合は Store 版の公開をお待ちください
+
+          ## ライセンス
+          本体は MIT ライセンスです（ZIP 内の `LICENSE` を参照）。
+          '@
+          gh release create "${{ github.ref_name }}" `
+            "SymplySum-${{ github.ref_name }}-win-x64.zip" `
+            --title "SymplySum ${{ github.ref_name }}" --notes $notes

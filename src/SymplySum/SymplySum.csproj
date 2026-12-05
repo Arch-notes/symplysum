@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>SymplySum</AssemblyName>
+    <RootNamespace>SymplySum</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SymplySum.Core\SymplySum.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- フォルダ選択・色選択ダイアログ用。.NET Framework 標準アセンブリ。 -->
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <!-- 設定の JSON 保存（DataContractJsonSerializer）用。同じく標準アセンブリ。 -->
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+
+</Project>
