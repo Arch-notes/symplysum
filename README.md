@@ -24,7 +24,13 @@ Arch-notes の **Symply** シリーズのひとつです。
 
 ## 状態
 
-実装完了。Microsoft Store への提出準備中です。
+2026-12-06 に Microsoft Store で公開済み（無料）：
+[SymplySum フォルダ容量表示](https://apps.microsoft.com/detail/9pj940jtvtjv)
+
+ZIP 版は [Releases](https://github.com/Arch-notes/symplysum/releases) から入手できます
+（インストール不要。スマート アプリ コントロールがオンの環境では ZIP 版が
+ブロックされる場合があるため、Store 版を推奨します）。
+
 設計メモは `docs/DESIGN.md`、計画は `docs/PLAN.md` を参照してください。
 
 ## 技術

@@ -1,7 +1,7 @@
 name: release
 
 # タグ（v*）を push すると、.NET Framework 4.8 版を ZIP にして GitHub Release を作る。
-# 配布方針: 本線は Microsoft Store（SymplyDiff と同じ経路。提出準備中）。
+# 配布方針: 本線は Microsoft Store（SymplyDiff と同じ経路。2026-12-06 公開済み）。
 # GitHub Releases のフォルダ版 ZIP は併行配布として継続する。
 # 中身は SymplySum.exe + SymplySum.Core.dll + LICENSE のみ。
 # ランタイムは Windows 標準搭載の .NET Framework 4.8 を使うため同梱しない。
@@ -59,14 +59,15 @@ jobs:
           2. 任意のフォルダに展開
           3. `SymplySum.exe` を実行（インストール不要）
 
-          Microsoft Store 版は準備中です（公開後にここへリンクを追記します）。
+          **Microsoft Store 版（推奨）**:
+          [SymplySum フォルダ容量表示](https://apps.microsoft.com/detail/9pj940jtvtjv)（無料）
 
           動作環境: Windows 10 / 11（64 ビット）
           ランタイムは Windows 標準搭載の .NET Framework 4.8 を使うため、追加のインストールは不要です。
 
           ## 注意（ZIP 版）
           - 初回起動時に SmartScreen の確認が出る場合は「詳細情報」→「実行」を選んでください
-          - スマート アプリ コントロール（SAC）がオンの環境では、ZIP 版は起動がブロックされる場合があります。その場合は Store 版の公開をお待ちください
+          - スマート アプリ コントロール（SAC）がオンの環境では、ZIP 版は起動がブロックされる場合があります。その場合は Store 版をご利用ください
 
           ## ライセンス
           本体は MIT ライセンスです（ZIP 内の `LICENSE` を参照）。
